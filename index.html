@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AP_Coeficiente γz — NBR 6118</title>
+  <style>
+    /* ── Reset & Base ───────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #0a0c10;
+      color: #e2e8f0;
+      font-family: 'IBM Plex Mono', 'Courier New', monospace;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    /* ── Header accent bar ──────────────────────────────────────────────── */
+    .header-bar {
+      height: 3px;
+      background: linear-gradient(90deg, #e53935, #ef9a9a, #e53935);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Main container ─────────────────────────────────────────────────── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 24px 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Title block ────────────────────────────────────────────────────── */
+    .title-block { margin-bottom: 36px; }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .diamond {
+      width: 10px; height: 10px;
+      background: #e53935;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .badge-text {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: #e53935;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #f5f5f5 60%, #e53935);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    /* ── Cards / Boxes ──────────────────────────────────────────────────── */
+    .card {
+      border: 1px solid #1e293b;
+      background: linear-gradient(135deg, #0f172a 0%, #0a0c10 100%);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+    }
+
+    .card-blue {
+      border-color: #1e3a5f;
+      background: linear-gradient(135deg, #0a1628 0%, #0a0c10 100%);
+    }
+
+    /* ── Section labels ─────────────────────────────────────────────────── */
+    .section-label {
+      font-size: 10px;
+      color: #475569;
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .section-label-upper {
+      font-size: 10px;
+      color: #475569;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    /* ── Formula box ────────────────────────────────────────────────────── */
+    .formula-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .formula-text { font-size: 18px; color: #94a3b8; }
+    .formula-text span { color: #e2e8f0; }
+
+    .definitions { font-size: 11px; color: #64748b; line-height: 1.8; flex: 1; min-width: 200px; }
+    .definitions b { color: #94a3b8; }
+
+    /* ── Auxiliary Calculator ───────────────────────────────────────────── */
+    .aux-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .diamond-blue {
+      width: 8px; height: 8px;
+      background: #4fc3f7;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .aux-title {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: #4fc3f7;
+      text-transform: uppercase;
+    }
+
+    .formula-bar {
+      background: #061020;
+      border: 1px solid #1e3a5f;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 11px;
+      color: #64748b;
+      line-height: 1.9;
+    }
+
+    .formula-bar .hl { color: #e2e8f0; }
+    .formula-bar .hl-y { color: #ffd54f; }
+    .formula-bar .hl-b { color: #4fc3f7; }
+
+    .input-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .input-group { display: flex; flex-direction: column; gap: 4px; }
+    .input-group label { font-size: 10px; color: #64748b; }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .input-row label { font-size: 11px; color: #64748b; min-width: 90px; }
+
+    input[type="number"] {
+      background: #161b22;
+      border: 1px solid #1e293b;
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-family: inherit;
+      color: #e2e8f0;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.15s;
+      -moz-appearance: textfield;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+    input[type="number"]:focus { border-color: #4fc3f7; }
+    input.red-focus:focus { border-color: #e53935 !important; }
+
+    .input-row input[type="number"] { width: 140px; }
+
+    /* ── Buttons ────────────────────────────────────────────────────────── */
+    .btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, #1565c0, #0d47a1);
+      color: #fff;
+      font-size: 12px;
+      box-shadow: 0 3px 14px rgba(21,101,192,0.35);
+    }
+
+    .btn-blue:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 20px rgba(21,101,192,0.5);
+    }
+
+    .btn-red {
+      background: linear-gradient(135deg, #e53935, #c62828);
+      color: #fff;
+      font-size: 13px;
+      padding: 14px;
+      box-shadow: 0 4px 20px rgba(229,57,53,0.3);
+      margin-bottom: 28px;
+    }
+
+    .btn-red:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 28px rgba(229,57,53,0.45);
+    }
+
+    /* ── u_h,h result ───────────────────────────────────────────────────── */
+    .uhh-result {
+      margin-top: 14px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.35s, transform 0.35s;
+    }
+
+    .uhh-result.visible { opacity: 1; transform: translateY(0); }
+
+    .uhh-result-inner {
+      border: 1px solid rgba(79,195,247,0.2);
+      background: #001929;
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step-card {
+      background: #061020;
+      border: 1px solid #1e3a5f;
+      border-radius: 4px;
+      padding: 8px 10px;
+    }
+
+    .step-card .step-label { font-size: 9px; color: #475569; margin-bottom: 3px; }
+    .step-card .step-value { font-size: 13px; color: #94a3b8; font-weight: 600; }
+    .step-card .step-unit  { font-size: 9px; color: #475569; }
+
+    .uhh-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .uhh-big-label { font-size: 10px; color: #475569; margin-bottom: 2px; letter-spacing: 0.1em; }
+
+    .uhh-big-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: #4fc3f7;
+      text-shadow: 0 0 20px rgba(79,195,247,0.4);
+    }
+
+    .uhh-big-value span { font-size: 14px; font-weight: 400; }
+
+    .uhh-sub { font-size: 11px; color: #64748b; margin-top: 2px; }
+
+    .uhh-hint {
+      font-size: 10px;
+      color: #4fc3f7;
+      background: #061020;
+      border: 1px solid rgba(79,195,247,0.2);
+      border-radius: 4px;
+      padding: 6px 10px;
+      line-height: 1.6;
+    }
+
+    .error-box {
+      color: #ff6b6b;
+      font-size: 12px;
+      padding: 8px 12px;
+      background: #1a0000;
+      border-radius: 6px;
+      border: 1px solid rgba(255,107,107,0.2);
+    }
+
+    /* ── Pavimentos table ───────────────────────────────────────────────── */
+    .pav-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .pav-section-label {
+      font-size: 11px;
+      color: #475569;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .btn-add {
+      background: transparent;
+      border: 1px solid #e53935;
+      color: #e53935;
+      padding: 4px 14px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-family: inherit;
+      cursor: pointer;
+      letter-spacing: 0.1em;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-add:hover { background: #e53935; color: #fff; }
+
+    .table-wrap { margin-bottom: 20px; }
+
+    .table-head {
+      display: grid;
+      grid-template-columns: 80px 1fr 1fr 1fr 1fr 36px;
+      gap: 6px;
+      padding: 8px 10px;
+      background: #0f172a;
+      border-radius: 6px 6px 0 0;
+      border: 1px solid #1e293b;
+      border-bottom: none;
+    }
+
+    .table-head span {
+      font-size: 10px;
+      color: #475569;
+      letter-spacing: 0.1em;
+    }
+
+    .table-head span:last-child { text-align: center; }
+
+    .pav-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 1fr 1fr 1fr 36px;
+      gap: 6px;
+      padding: 8px 10px;
+      border: 1px solid #1e293b;
+      border-top: none;
+    }
+
+    .pav-row:last-child { border-radius: 0 0 6px 6px; }
+    .pav-row:nth-child(odd)  { background: #0d1117; }
+    .pav-row:nth-child(even) { background: #0a0c10; }
+
+    .pav-label {
+      display: flex;
+      align-items: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .btn-remove {
+      background: transparent;
+      border: 1px solid #1e293b;
+      color: #475569;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 0.15s, color 0.15s;
+      width: 36px;
+    }
+
+    .btn-remove:hover { border-color: #e53935; color: #e53935; }
+
+    /* ── Note bar ───────────────────────────────────────────────────────── */
+    .note-bar {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-left: 3px solid #e53935;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      font-size: 11px;
+      color: #64748b;
+      line-height: 1.7;
+    }
+
+    .note-bar b { color: #94a3b8; }
+    .note-bar span { color: #e2e8f0; }
+
+    /* ── Result block ───────────────────────────────────────────────────── */
+    #result-block {
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 32px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s, transform 0.4s;
+      display: none;
+    }
+
+    #result-block.visible {
+      opacity: 1;
+      transform: translateY(0);
+      display: block;
+    }
+
+    .result-label-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .result-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+
+    .result-tag {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .result-center { text-align: center; margin-bottom: 24px; }
+
+    .result-title {
+      font-size: 11px;
+      color: #475569;
+      margin-bottom: 4px;
+      letter-spacing: 0.1em;
+    }
+
+    #gz-value {
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    #gz-label {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .detail-card {
+      background: #0a0c10;
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .detail-card .d-label { font-size: 10px; color: #475569; margin-bottom: 4px; }
+    .detail-card .d-value { font-size: 16px; color: #e2e8f0; font-weight: 600; }
+    .detail-card .d-unit  { font-size: 10px; color: #475569; }
+
+    #amp-note {
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.7;
+      background: #0a0c10;
+      display: none;
+    }
+
+    #amp-note b  { }
+    #amp-note span { color: #e2e8f0; font-weight: 700; }
+
+    /* ── Reference table ────────────────────────────────────────────────── */
+    .ref-section { margin-top: 32px; }
+
+    .ref-title {
+      font-size: 10px;
+      color: #475569;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .ref-table {
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .ref-row {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      padding: 10px 14px;
+      gap: 12px;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .ref-row:last-child { border-bottom: none; }
+    .ref-row:nth-child(odd)  { background: #0d1117; }
+    .ref-row:nth-child(even) { background: #0a0c10; }
+
+    .ref-range { font-size: 13px; font-weight: 700; }
+    .ref-sig   { font-size: 11px; color: #64748b; }
+
+    /* ── Footer ─────────────────────────────────────────────────────────── */
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 10px;
+      color: #1e293b;
+    }
+
+    /* ── Responsive ─────────────────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      h1 { font-size: 24px; }
+      .table-head,
+      .pav-row { grid-template-columns: 60px 1fr 1fr 1fr 1fr 30px; font-size: 11px; }
+      .details-grid { grid-template-columns: 1fr 1fr; }
+      .steps-grid   { grid-template-columns: 1fr 1fr; }
+      .input-grid-2 { grid-template-columns: 1fr; }
+      #gz-value { font-size: 48px; }
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       TAB NAVIGATION  (acrescido — não modifica nada acima)
+    ══════════════════════════════════════════════════════════════════════ */
+    .tab-nav {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 0;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+      padding-top: 16px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid #1e293b;
+      border-bottom: none;
+      color: #475569;
+      font-family: 'IBM Plex Mono', 'Courier New', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 9px 22px;
+      cursor: pointer;
+      border-radius: 6px 6px 0 0;
+      transition: color 0.15s, background 0.15s;
+      position: relative;
+    }
+
+    .tab-btn:first-child { margin-right: -1px; }
+
+    .tab-btn.active {
+      color: #e2e8f0;
+      background: #0f172a;
+      border-color: #1e293b;
+      border-bottom: 1px solid #0f172a;
+      z-index: 3;
+    }
+
+    .tab-btn:not(.active):hover { color: #94a3b8; background: #0d111a; }
+
+    .tab-btn.active-orange { color: #ffb74d !important; }
+
+    .tab-sep {
+      height: 1px;
+      background: #1e293b;
+      position: relative;
+      z-index: 1;
+      margin-top: -1px;
+    }
+
+    /* ── Tab panels ────────────────────────────────────────────────────── */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ── P-Delta specific styles ──────────────────────────────────────── */
+    .pd-card {
+      border: 1px solid #2d1f00;
+      background: linear-gradient(135deg, #160f00 0%, #0a0c10 100%);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .diamond-orange {
+      width: 8px; height: 8px;
+      background: #ffb74d;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .pd-title {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: #ffb74d;
+      text-transform: uppercase;
+    }
+
+    .input-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn-orange {
+      background: linear-gradient(135deg, #e65100, #bf360c);
+      color: #fff;
+      font-size: 13px;
+      padding: 14px;
+      box-shadow: 0 4px 20px rgba(230,81,0,0.3);
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+      margin-bottom: 28px;
+    }
+
+    .btn-orange:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 28px rgba(230,81,0,0.45);
+    }
+
+    /* ── Intermediate results ────────────────────────────────────────── */
+    .pd-intermediate {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pd-int-card {
+      background: #0a0c10;
+      border: 1px solid #2d1f00;
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .pd-int-card .i-label { font-size: 9px; color: #475569; margin-bottom: 3px; }
+    .pd-int-card .i-value { font-size: 14px; color: #ffb74d; font-weight: 600; }
+    .pd-int-card .i-unit  { font-size: 9px; color: #475569; }
+
+    /* ── Iterations table ────────────────────────────────────────────── */
+    .iter-table-wrap {
+      border: 1px solid #2d1f00;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .iter-table-head {
+      display: grid;
+      grid-template-columns: 52px 1fr 1fr 1fr 1fr;
+      padding: 8px 12px;
+      background: #160f00;
+      gap: 6px;
+    }
+
+    .iter-table-head span {
+      font-size: 10px;
+      color: #7c5c30;
+      letter-spacing: 0.08em;
+    }
+
+    .iter-row {
+      display: grid;
+      grid-template-columns: 52px 1fr 1fr 1fr 1fr;
+      padding: 7px 12px;
+      gap: 6px;
+      border-top: 1px solid #1a1200;
+      font-size: 12px;
+    }
+
+    .iter-row:nth-child(odd)  { background: #0d0a00; }
+    .iter-row:nth-child(even) { background: #0a0c10; }
+    .iter-row.converged { background: #001a0a; }
+
+    .iter-row span { color: #94a3b8; }
+    .iter-row .i-num { color: #475569; font-size: 11px; }
+    .iter-row .i-ok  { color: #00e5a0; }
+
+    /* ── P-Delta final result ────────────────────────────────────────── */
+    #pd-result-block {
+      border: 1px solid rgba(255,183,77,0.25);
+      background: #100a00;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 32px;
+      display: none;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s, transform 0.4s;
+    }
+
+    #pd-result-block.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .pd-result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .pd-res-card {
+      background: #0a0c10;
+      border: 1px solid #2d1f00;
+      border-radius: 6px;
+      padding: 14px;
+    }
+
+    .pd-res-card .r-label { font-size: 10px; color: #475569; margin-bottom: 4px; letter-spacing: 0.08em; }
+    .pd-res-card .r-value { font-size: 26px; font-weight: 800; color: #ffb74d; text-shadow: 0 0 20px rgba(255,183,77,0.3); }
+    .pd-res-card .r-unit  { font-size: 11px; color: #64748b; margin-top: 2px; }
+    .pd-res-card .r-sub   { font-size: 11px; color: #64748b; margin-top: 4px; }
+
+    .pd-compare-note {
+      background: #0a0c10;
+      border: 1px solid rgba(255,183,77,0.2);
+      border-left: 3px solid #ffb74d;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.8;
+    }
+
+    #pd-error-box {
+      display: none;
+      color: #ff6b6b;
+      font-size: 12px;
+      padding: 10px 14px;
+      background: #1a0000;
+      border-radius: 6px;
+      border: 1px solid rgba(255,107,107,0.2);
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .input-grid-3    { grid-template-columns: 1fr 1fr; }
+      .pd-intermediate { grid-template-columns: 1fr 1fr; }
+      .iter-table-head,
+      .iter-row        { grid-template-columns: 44px 1fr 1fr 1fr 1fr; font-size: 11px; }
+      .pd-result-grid  { grid-template-columns: 1fr; }
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       GAMA-Z DETAILED COMPARISON  (acrescido)
+    ══════════════════════════════════════════════════════════════════════ */
+    #gz-detail-block {
+      display: none;
+      margin-top: 24px;
+      border: 1px solid rgba(229,57,53,0.25);
+      background: #100009;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .gz-detail-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .diamond-red {
+      width: 8px; height: 8px;
+      background: #e53935;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .gz-det-label {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: #e53935;
+      text-transform: uppercase;
+    }
+
+    /* Step-by-step formula rows */
+    .gz-step-section {
+      background: #0a0c10;
+      border: 1px solid rgba(229,57,53,0.15);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .gz-step-section .step-title {
+      font-size: 10px;
+      color: #e53935;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(229,57,53,0.15);
+      padding-bottom: 6px;
+    }
+
+    .gz-step-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+      font-size: 11px;
+      color: #64748b;
+      line-height: 2;
+    }
+
+    .gz-step-row .eq { color: #94a3b8; }
+    .gz-step-row .val { color: #e2e8f0; font-weight: 600; }
+    .gz-step-row .var { color: #e53935; }
+
+    /* Majoração cards */
+    .gz-maj-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .gz-maj-card {
+      background: #0a0c10;
+      border: 1px solid rgba(229,57,53,0.2);
+      border-radius: 6px;
+      padding: 14px;
+    }
+
+    .gz-maj-card .mc-badge {
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .gz-maj-card .mc-rows {
+      font-size: 11px;
+      color: #64748b;
+      line-height: 2;
+    }
+
+    .gz-maj-card .mc-rows b { color: #94a3b8; }
+    .gz-maj-card .mc-rows .mc-big {
+      font-size: 22px;
+      font-weight: 800;
+      display: block;
+      margin-top: 4px;
+    }
+    .gz-maj-card .mc-rows .mc-unit { font-size: 11px; font-weight: 400; color: #64748b; }
+
+    /* Final comparison table */
+    .gz-compare-table {
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .gz-compare-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      background: #0f172a;
+      padding: 8px 12px;
+      gap: 6px;
+    }
+
+    .gz-compare-head span {
+      font-size: 10px;
+      color: #475569;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .gz-compare-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      padding: 10px 12px;
+      gap: 6px;
+      border-top: 1px solid #1e293b;
+      text-align: center;
+    }
+
+    .gz-compare-row:nth-child(odd) { background: #0d1117; }
+    .gz-compare-row:nth-child(even) { background: #0a0c10; }
+
+    .gz-compare-row .ct-label { font-size: 10px; color: #64748b; }
+    .gz-compare-row .ct-value { font-size: 15px; font-weight: 700; }
+    .gz-compare-row .ct-diff  { font-size: 10px; color: #475569; margin-top: 2px; }
+
+    @media (max-width: 600px) {
+      .gz-maj-grid { grid-template-columns: 1fr; }
+      .gz-compare-head,
+      .gz-compare-row { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-bar"></div>
+
+  <!-- ══ TAB NAVIGATION (acrescido) ══════════════════════════════════════ -->
+  <div class="tab-nav">
+    <button class="tab-btn active" id="tab-btn-gz" onclick="switchTab('gz')">
+      &#947;z — Gama-z
+    </button>
+    <button class="tab-btn active-orange" id="tab-btn-pd" onclick="switchTab('pd')"
+      style="color:#7c5c30;">
+      P-&#916; — P-Delta
+    </button>
+  </div>
+  <div class="tab-sep" style="max-width:860px;margin:0 auto;margin-left:24px;margin-right:24px;"></div>
+
+  <!-- ══ TAB PANEL — γz (wrapper acrescido, conteúdo original intacto) ═══ -->
+  <div id="tab-gz" class="tab-panel active">
+
+    <!-- ── Title ───────────────────────────────────────────────────────── -->
+    <div class="title-block">
+      <div class="badge-row">
+        <img src="logo01.png" alt="Logo APavan Engenharia" width="75">
+        <div class="diamond"></div>
+        <span class="badge-text">NBR 6118 · Item 15.5.3</span>
+      </div>
+      <h1>Coeficiente &gamma;<sub>z</sub></h1>
+      <p class="subtitle">Avaliação da estabilidade global — estruturas reticuladas de concreto armado</p>
+    </div>
+
+    <!-- ── Main formula ─────────────────────────────────────────────────── -->
+    <div class="card">
+      <div class="formula-box">
+        <div>
+          <div class="section-label">FÓRMULA</div>
+          <div class="formula-text">
+            &gamma;<sub>z</sub> = <span>1 / (1 &minus; &Delta;M<sub>tot,d</sub> / M<sub>1,tot,d</sub>)</span>
+          </div>
+        </div>
+        <div class="definitions">
+          <div class="section-label" style="margin-bottom:6px;">DEFINIÇÕES</div>
+          <b>&Delta;M<sub>tot,d</sub></b> = &Sigma; (P<sub>d</sub> &middot; u<sub>h,h</sub>) — momento adicional de 2ª ordem<br>
+          <b>M<sub>1,tot,d</sub></b> = &Sigma; (F<sub>h</sub> &middot; h) — momento de tombamento de 1ª ordem
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Aux: deslocamento u_h,h ──────────────────────────────────────── -->
+    <div class="card card-blue">
+      <div class="aux-header">
+        <div class="diamond-blue"></div>
+        <span class="aux-title">Calculadora Auxiliar — Deslocamento u<sub>h,h</sub></span>
+      </div>
+
+      <div class="formula-bar">
+        <span class="hl-b">u<sub>h,h</sub></span>
+        &nbsp;=&nbsp;
+        <span class="hl">F<sub>d</sub> &middot; l&sup3;</span>
+        &nbsp;/&nbsp;
+        <span class="hl">[ 3 &middot; (EI)<sub>sec</sub> ]</span>
+        &nbsp;&nbsp;=&nbsp;&nbsp;
+        <span class="hl">F<sub>d</sub> &middot; l&sup3;</span>
+        &nbsp;/&nbsp;
+        <span class="hl">[ 3 &middot; 0,7 &middot; E<sub>ci</sub> &middot; I<sub>c,pil</sub> ]</span>
+        <br>
+        onde &nbsp;
+        <span class="hl-y">I<sub>c,pil</sub> = b &middot; h&sup3; / 12</span>
+        &nbsp;&nbsp;&amp;&amp;&nbsp;&nbsp;
+        <span class="hl-y">E<sub>ci</sub> = 5600 &middot; &radic;f<sub>ck</sub> &nbsp;[MPa]</span>
+      </div>
+
+      <!-- Concreto -->
+      <div class="section-label-upper">Concreto</div>
+      <div class="input-row" style="margin-bottom:14px;">
+        <label>f<sub>ck</sub> (MPa)</label>
+        <input type="number" id="inp-fck" placeholder="ex: 25" min="0" />
+      </div>
+
+      <!-- Seção transversal -->
+      <div class="section-label-upper">Seção Transversal do Pilar</div>
+      <div class="input-grid-2" style="margin-bottom:14px;">
+        <div class="input-group">
+          <label for="inp-b">b (m) — base</label>
+          <input type="number" id="inp-b" placeholder="ex: 0.50" min="0" />
+        </div>
+        <div class="input-group">
+          <label for="inp-hpil">h (m) — altura da seção</label>
+          <input type="number" id="inp-hpil" placeholder="ex: 1.00" min="0" />
+        </div>
+      </div>
+
+      <!-- Ação e geometria -->
+      <div class="section-label-upper">Ação Horizontal e Comprimento</div>
+      <div class="input-grid-2" style="margin-bottom:14px;">
+        <div class="input-group">
+          <label for="inp-Fd">F<sub>d</sub> (kN) — força de cálculo</label>
+          <input type="number" id="inp-Fd" placeholder="ex: 70" min="0" />
+        </div>
+        <div class="input-group">
+          <label for="inp-l">l (m) — comprimento da barra</label>
+          <input type="number" id="inp-l" placeholder="ex: 5.0" min="0" />
+        </div>
+      </div>
+
+      <button class="btn btn-blue" onclick="calcUhh()">CALCULAR u<sub>h,h</sub></button>
+
+      <!-- Resultado u_h,h -->
+      <div class="uhh-result" id="uhh-result">
+        <div id="uhh-error" class="error-box" style="display:none;"></div>
+        <div class="uhh-result-inner" id="uhh-ok" style="display:none;">
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-label">E<sub>ci</sub></div>
+              <div class="step-value" id="s-eci">—</div>
+              <div class="step-unit">MPa</div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">I<sub>c,pil</sub></div>
+              <div class="step-value" id="s-ic">—</div>
+              <div class="step-unit">m⁴</div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">(EI)<sub>sec</sub> = 0,7·E<sub>ci</sub>·I<sub>c</sub></div>
+              <div class="step-value" id="s-eisec">—</div>
+              <div class="step-unit">kN·m²</div>
+            </div>
+          </div>
+          <div class="uhh-main">
+            <div>
+              <div class="uhh-big-label">DESLOCAMENTO u<sub>h,h</sub></div>
+              <div class="uhh-big-value" id="s-uhh">— <span>m</span></div>
+              <div class="uhh-sub" id="s-uhh-sub"></div>
+            </div>
+            <div class="uhh-hint">
+              ↑ Use este valor no campo<br><b>u<sub>h,h</sub> (m)</b> da tabela de pavimentos
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Tabela de pavimentos ─────────────────────────────────────────── -->
+    <div class="pav-header-row">
+      <span class="pav-section-label">Dados por Pavimento</span>
+      <button class="btn-add" onclick="addPavimento()">+ PAVIMENTO</button>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-head">
+        <span>Pav.</span>
+        <span>P<sub>d</sub> (kN)</span>
+        <span>u<sub>h,h</sub> (m)</span>
+        <span>F<sub>h</sub> (kN)</span>
+        <span>h (m)</span>
+        <span></span>
+      </div>
+      <div id="pav-body"></div>
+    </div>
+
+    <!-- Nota EI_sec -->
+    <div class="note-bar">
+      <b>Nota:</b> O deslocamento u<sub>h,h</sub> deve ser obtido com rigidez secante
+      <span>(EI)<sub>sec</sub> = 0,7·E<sub>ci</sub>·I<sub>c</sub></span>, conforme NBR 6118 item 15.7.3.
+      Use apenas o deslocamento devido à ação horizontal isolada.
+    </div>
+
+    <!-- Botão calcular γz -->
+    <button class="btn btn-red" onclick="calcGamaZ()">CALCULAR &gamma;z</button>
+
+    <!-- Resultado γz -->
+    <div id="result-block">
+      <div class="result-label-row">
+        <div class="result-dot" id="r-dot"></div>
+        <span class="result-tag" id="r-tag">Resultado</span>
+      </div>
+      <div class="result-center">
+        <div class="result-title">COEFICIENTE &gamma;z</div>
+        <div id="gz-value">—</div>
+        <div id="gz-label"></div>
+      </div>
+      <div class="details-grid">
+        <div class="detail-card">
+          <div class="d-label">&Delta;M<sub>tot,d</sub></div>
+          <div class="d-value" id="d-deltaM">—</div>
+          <div class="d-unit">kN·m</div>
+        </div>
+        <div class="detail-card">
+          <div class="d-label">M<sub>1,tot,d</sub></div>
+          <div class="d-value" id="d-M1">—</div>
+          <div class="d-unit">kN·m</div>
+        </div>
+        <div class="detail-card">
+          <div class="d-label">&Delta;M / M<sub>1</sub></div>
+          <div class="d-value" id="d-ratio">—</div>
+          <div class="d-unit"></div>
+        </div>
+      </div>
+      <div id="amp-note"></div>
+    </div>
+
+    <!-- ── Tabela de referência ─────────────────────────────────────────── -->
+    <div class="ref-section">
+      <div class="ref-title">Tabela de Referência — &gamma;z</div>
+      <div class="ref-table">
+        <div class="ref-row">
+          <span class="ref-range" style="color:#00e5a0;">&cong; 1,00</span>
+          <span class="ref-sig">Efeitos de 2ª ordem praticamente inexistentes</span>
+        </div>
+        <div class="ref-row">
+          <span class="ref-range" style="color:#4fc3f7;">&le; 1,10</span>
+          <span class="ref-sig">Nós fixos — efeitos de 2ª ordem &asymp; 10% dos de 1ª ordem</span>
+        </div>
+        <div class="ref-row">
+          <span class="ref-range" style="color:#ffd54f;">&le; 1,20</span>
+          <span class="ref-sig">Nós móveis — efeitos de 2ª ordem &asymp; 20% dos de 1ª ordem</span>
+        </div>
+        <div class="ref-row">
+          <span class="ref-range" style="color:#ffb74d;">&le; 1,30</span>
+          <span class="ref-sig">Nós móveis — amplificação necessária (0,95·&gamma;z)</span>
+        </div>
+        <div class="ref-row">
+          <span class="ref-range" style="color:#ff6b6b;">&gt; 1,30</span>
+          <span class="ref-sig">&#9888; Estrutura instável — redesenho necessário</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">NBR 6118:2003 · Item 15.5.3 · Coeficiente &gamma;z · Vasconcelos &amp; Franco</div>
+
+  </div><!-- /container -->
+  </div><!-- /tab-gz -->
+
+  <!-- ══ TAB PANEL — P-Delta (acrescido) ══════════════════════════════════ -->
+  <div id="tab-pd" class="tab-panel">
+  <div class="container">
+
+    <!-- Title -->
+    <div class="title-block">
+      <div class="badge-row">
+        <div class="diamond" style="background:#ffb74d;"></div>
+        <span class="badge-text" style="color:#ffb74d;">NBR 6118 · Método P-&#916; Iterativo</span>
+      </div>
+      <h1 style="background:linear-gradient(135deg,#f5f5f5 55%,#ffb74d);-webkit-background-clip:text;background-clip:text;">
+        Método P-&#916;
+      </h1>
+      <p class="subtitle">
+        Cálculo dos momentos de 2ª ordem pelo processo P-Delta iterativo (Carga Lateral Fictícia) —
+        pilar engastado na base e livre no topo.
+      </p>
+    </div>
+
+    <!-- Conceito -->
+    <div class="card" style="border-color:#2d1f00;background:linear-gradient(135deg,#160f00,#0a0c10);">
+      <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;">
+        <div style="flex:1;min-width:220px;">
+          <div class="section-label" style="margin-bottom:6px;">ALGORITMO</div>
+          <div style="font-size:11px;color:#64748b;line-height:2;">
+            <span style="color:#ffb74d;">1.</span> Calcular deslocamento inicial <b style="color:#94a3b8;">&Delta;</b> pela ação horizontal F<sub>d</sub><br>
+            <span style="color:#ffb74d;">2.</span> M<sub>1</sub> = F<sub>d</sub> · l &nbsp;|&nbsp; M<sub>2</sub> = M<sub>1</sub> + P<sub>d</sub> · &Delta;<br>
+            <span style="color:#ffb74d;">3.</span> F<sub>f,d</sub> = P<sub>d</sub> · &Delta;<sub>prev</sub> / l &nbsp;&rarr;&nbsp; &Delta;<sub>i</sub> = F<sub>f,d</sub> · l³ / (3·(EI)<sub>sec</sub>)<br>
+            <span style="color:#ffb74d;">4.</span> M<sub>new</sub> = M<sub>prev</sub> + P<sub>d</sub> · &Delta;<sub>i</sub><br>
+            <span style="color:#ffb74d;">5.</span> erro = |M<sub>new</sub> &minus; M<sub>prev</sub>| / M<sub>prev</sub> &times; 100 %<br>
+            <span style="color:#ffb74d;">6.</span> Repetir até erro &lt; tolerância
+          </div>
+        </div>
+        <div style="flex:1;min-width:200px;">
+          <div class="section-label" style="margin-bottom:6px;">FÓRMULAS CHAVE</div>
+          <div style="font-size:11px;color:#64748b;line-height:2.1;background:#0a0c10;border:1px solid #2d1f00;border-radius:6px;padding:10px 12px;">
+            <span style="color:#ffb74d;">&Delta;</span> = F<sub>d</sub>·l³ / [3·(EI)<sub>sec</sub>]<br>
+            <span style="color:#ffb74d;">(EI)<sub>sec</sub></span> = 0,7 · E<sub>ci</sub> · I<sub>c</sub><br>
+            <span style="color:#ffb74d;">E<sub>ci</sub></span> = 5600 · &radic;f<sub>ck</sub> &nbsp;[MPa]<br>
+            <span style="color:#ffb74d;">I<sub>c</sub></span> = b · h³ / 12
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inputs -->
+    <div class="pd-card">
+      <div class="aux-header">
+        <div class="diamond-orange"></div>
+        <span class="pd-title">Dados de Entrada</span>
+      </div>
+
+      <!-- Concreto -->
+      <div class="section-label-upper">Concreto</div>
+      <div class="input-grid-3" style="margin-bottom:16px;">
+        <div class="input-group">
+          <label for="pd-fck">f<sub>ck</sub> (MPa)</label>
+          <input type="number" id="pd-fck" placeholder="ex: 25" min="0" oninput="pdClearResult()" />
+        </div>
+        <div class="input-group" style="grid-column:span 2;">
+          <label>&nbsp;</label>
+          <div style="font-size:10px;color:#475569;padding-top:8px;">E<sub>ci</sub> = 5600 · &radic;f<sub>ck</sub> &nbsp;(MPa)</div>
+        </div>
+      </div>
+
+      <!-- Seção -->
+      <div class="section-label-upper">Seção Transversal do Pilar</div>
+      <div class="input-grid-2" style="margin-bottom:16px;">
+        <div class="input-group">
+          <label for="pd-b">b (m) — base</label>
+          <input type="number" id="pd-b" placeholder="ex: 0.50" min="0" oninput="pdClearResult()" />
+        </div>
+        <div class="input-group">
+          <label for="pd-h">h (m) — altura da seção</label>
+          <input type="number" id="pd-h" placeholder="ex: 1.00" min="0" oninput="pdClearResult()" />
+        </div>
+      </div>
+
+      <!-- Cargas e geometria -->
+      <div class="section-label-upper">Cargas e Geometria</div>
+      <div class="input-grid-3" style="margin-bottom:16px;">
+        <div class="input-group">
+          <label for="pd-P">P (kN) — carga vertical caract.</label>
+          <input type="number" id="pd-P" placeholder="ex: 10000" min="0" oninput="pdClearResult()" />
+        </div>
+        <div class="input-group">
+          <label for="pd-F">F (kN) — força horizontal caract.</label>
+          <input type="number" id="pd-F" placeholder="ex: 50" min="0" oninput="pdClearResult()" />
+        </div>
+        <div class="input-group">
+          <label for="pd-l">l (m) — comprimento da barra</label>
+          <input type="number" id="pd-l" placeholder="ex: 5.0" min="0" oninput="pdClearResult()" />
+        </div>
+      </div>
+
+      <!-- Parâmetros -->
+      <div class="section-label-upper">Parâmetros de Cálculo</div>
+      <div class="input-grid-2" style="margin-bottom:0;">
+        <div class="input-group">
+          <label for="pd-gf">&gamma;<sub>f</sub> — coeficiente de ponderação</label>
+          <input type="number" id="pd-gf" placeholder="1.4" value="1.4" min="1" max="2" step="0.05" oninput="pdClearResult()" />
+        </div>
+        <div class="input-group">
+          <label for="pd-tol">Tolerância de convergência (%)</label>
+          <input type="number" id="pd-tol" placeholder="0.01" value="0.01" min="0.0001" max="5" step="0.001" oninput="pdClearResult()" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Error box -->
+    <div id="pd-error-box"></div>
+
+    <!-- Botão calcular -->
+    <button class="btn-orange" onclick="calcPDelta()">CALCULAR P-&#916;</button>
+
+    <!-- Resultados intermediários -->
+    <div id="pd-inter-wrap" style="display:none;">
+      <div class="section-label-upper" style="margin-bottom:10px;">Propriedades da Seção e Rigidez</div>
+      <div class="pd-intermediate" style="margin-bottom:20px;">
+        <div class="pd-int-card">
+          <div class="i-label">E<sub>ci</sub></div>
+          <div class="i-value" id="pdi-eci">—</div>
+          <div class="i-unit">MPa</div>
+        </div>
+        <div class="pd-int-card">
+          <div class="i-label">I<sub>c</sub></div>
+          <div class="i-value" id="pdi-ic">—</div>
+          <div class="i-unit">m⁴</div>
+        </div>
+        <div class="pd-int-card">
+          <div class="i-label">(EI)<sub>sec</sub></div>
+          <div class="i-value" id="pdi-eisec">—</div>
+          <div class="i-unit">kN·m²</div>
+        </div>
+        <div class="pd-int-card">
+          <div class="i-label">&Delta; inicial</div>
+          <div class="i-value" id="pdi-delta0">—</div>
+          <div class="i-unit">mm</div>
+        </div>
+      </div>
+
+      <!-- Moments row -->
+      <div class="section-label-upper" style="margin-bottom:10px;">Momentos de 1ª e 2ª Ordem (Base)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:24px;">
+        <div class="pd-int-card" style="border-color:#1e3a5f;">
+          <div class="i-label">M<sub>1</sub> = F<sub>d</sub> · l</div>
+          <div class="i-value" id="pdi-M1" style="color:#4fc3f7;">—</div>
+          <div class="i-unit">kN·m</div>
+        </div>
+        <div class="pd-int-card" style="border-color:#1e3a5f;">
+          <div class="i-label">M<sub>2</sub> = M<sub>1</sub> + P<sub>d</sub>·&Delta;</div>
+          <div class="i-value" id="pdi-M2" style="color:#4fc3f7;">—</div>
+          <div class="i-unit">kN·m</div>
+        </div>
+        <div class="pd-int-card" style="border-color:#1e3a5f;">
+          <div class="i-label">P<sub>d</sub> · &Delta;</div>
+          <div class="i-value" id="pdi-PdD" style="color:#4fc3f7;">—</div>
+          <div class="i-unit">kN·m</div>
+        </div>
+      </div>
+
+      <!-- Iterations table -->
+      <div class="section-label-upper" style="margin-bottom:10px;">Iterações P-Delta</div>
+      <div class="iter-table-wrap">
+        <div class="iter-table-head">
+          <span>Iter.</span>
+          <span>F<sub>f,d</sub> (kN)</span>
+          <span>&Delta;<sub>i</sub> (mm)</span>
+          <span>M (kN·m)</span>
+          <span>Erro (%)</span>
+        </div>
+        <div id="iter-body"></div>
+      </div>
+    </div>
+
+    <!-- Resultado final -->
+    <div id="pd-result-block">
+      <div class="result-label-row">
+        <div class="result-dot" style="background:#ffb74d;box-shadow:0 0 10px #ffb74d;"></div>
+        <span class="result-tag" style="color:#ffb74d;">Resultado P-Delta Convergido</span>
+      </div>
+      <div class="pd-result-grid">
+        <div class="pd-res-card">
+          <div class="r-label">MOMENTO FINAL (2ª ORDEM)</div>
+          <div class="r-value" id="pd-Mfinal">—</div>
+          <div class="r-unit">kN·m</div>
+          <div class="r-sub" id="pd-Mfinal-sub"></div>
+        </div>
+        <div class="pd-res-card">
+          <div class="r-label">ITERAÇÕES ATÉ CONVERGIR</div>
+          <div class="r-value" id="pd-niter" style="color:#00e5a0;">—</div>
+          <div class="r-unit">iterações</div>
+          <div class="r-sub" id="pd-tol-sub"></div>
+        </div>
+        <div class="pd-res-card">
+          <div class="r-label">M<sub>1</sub> — PRIMEIRA ORDEM</div>
+          <div class="r-value" id="pd-M1final" style="color:#4fc3f7;">—</div>
+          <div class="r-unit">kN·m</div>
+        </div>
+        <div class="pd-res-card">
+          <div class="r-label">ACRÉSCIMO DE 2ª ORDEM</div>
+          <div class="r-value" id="pd-acrescimo" style="color:#ffd54f;">—</div>
+          <div class="r-unit">kN·m</div>
+          <div class="r-sub" id="pd-acrescimo-pct"></div>
+        </div>
+      </div>
+      <div class="pd-compare-note" id="pd-compare-note"></div>
+
+      <!-- ══ GAMA-Z DETAILED COMPARISON (acrescido) ══════════════════════ -->
+      <div id="gz-detail-block">
+
+        <div class="gz-detail-title">
+          <div class="diamond-red"></div>
+          <span class="gz-det-label">Comparação Detalhada com &gamma;z — NBR 6118 Item 15.5.3</span>
+        </div>
+
+        <!-- a) Deslocamento e γz -->
+        <div class="gz-step-section">
+          <div class="step-title">a) Deslocamento Horizontal e Cálculo do &gamma;z</div>
+          <div class="gz-step-row">
+            <span>&Delta; = F<sub>d</sub>&middot;l&sup3; / [3&middot;(EI)<sub>sec</sub>] =</span>
+            <span class="val" id="gz-delta-val">—</span>
+            <span>&times; 10<sup>-3</sup> m</span>
+          </div>
+          <div class="gz-step-row" style="margin-top:4px;">
+            <span>P<sub>d</sub>&middot;&Delta; / (F<sub>d</sub>&middot;l) =</span>
+            <span class="val" id="gz-ratio-val">—</span>
+            <span style="color:#64748b;">&nbsp;&rarr;&nbsp; razão ΔM/M<sub>1</sub></span>
+          </div>
+          <div class="gz-step-row" style="margin-top:4px;">
+            <span class="var">&gamma;z</span>
+            <span>= 1 / (1 &minus; ratio) =</span>
+            <span class="val" id="gz-gz-val" style="font-size:16px;color:#e53935;">—</span>
+          </div>
+        </div>
+
+        <!-- b & c) Majoração com 0.95·γz e com γz integral -->
+        <div class="gz-maj-grid">
+
+          <!-- Método 0.95·γz -->
+          <div class="gz-maj-card">
+            <span class="mc-badge" style="background:rgba(229,57,53,0.15);color:#e53935;">
+              Método 0,95 · &gamma;z &nbsp;(Item 15.7.2)
+            </span>
+            <div class="mc-rows">
+              F<sub>maj</sub> = F &middot; (0,95 &middot; &gamma;z)<br>
+              F<sub>maj</sub> = <b id="gz-Fmaj095-eq">—</b> kN<br>
+              F<sub>maj,d</sub> = F<sub>maj</sub> &middot; &gamma;<sub>f</sub> = <b id="gz-Fmajd095">—</b> kN<br>
+              M = F<sub>maj,d</sub> &middot; l<br>
+              <span class="mc-big" style="color:#e53935;" id="gz-M095">—
+                <span class="mc-unit">kN·m</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Método γz integral -->
+          <div class="gz-maj-card" style="border-color:rgba(255,183,77,0.25);">
+            <span class="mc-badge" style="background:rgba(255,183,77,0.12);color:#ffb74d;">
+              Método &gamma;z integral
+            </span>
+            <div class="mc-rows">
+              F<sub>maj</sub> = F &middot; &gamma;z<br>
+              F<sub>maj</sub> = <b id="gz-Fmajint-eq">—</b> kN<br>
+              F<sub>maj,d</sub> = F<sub>maj</sub> &middot; &gamma;<sub>f</sub> = <b id="gz-Fmajdint">—</b> kN<br>
+              M = F<sub>maj,d</sub> &middot; l<br>
+              <span class="mc-big" style="color:#ffb74d;" id="gz-Mint">—
+                <span class="mc-unit">kN·m</span>
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- d) Tabela final de comparação -->
+        <div class="section-label-upper" style="margin-bottom:8px;">
+          Quadro Comparativo — Momentos na Base
+        </div>
+        <div class="gz-compare-table">
+          <div class="gz-compare-head">
+            <span>Método</span>
+            <span>M (kN·m)</span>
+            <span>Dif. rel. a P-&Delta;</span>
+          </div>
+          <div class="gz-compare-row">
+            <div>
+              <div class="ct-label">P-Delta (iterativo)</div>
+              <div class="ct-value" style="color:#ffb74d;" id="cmp-pd">—</div>
+            </div>
+            <div>
+              <div class="ct-value" style="color:#ffb74d;" id="cmp-pd2">—</div>
+              <div class="ct-diff">resultado de referência</div>
+            </div>
+            <div>
+              <div class="ct-value" style="color:#475569;">—</div>
+            </div>
+          </div>
+          <div class="gz-compare-row">
+            <div>
+              <div class="ct-label">0,95 · &gamma;z · M<sub>1</sub></div>
+              <div class="ct-value" style="color:#e53935;" id="cmp-095-label">—</div>
+            </div>
+            <div>
+              <div class="ct-value" style="color:#e53935;" id="cmp-095">—</div>
+              <div class="ct-diff" id="cmp-095-diff"></div>
+            </div>
+            <div>
+              <div class="ct-value" id="cmp-095-pct" style="color:#64748b;">—</div>
+            </div>
+          </div>
+          <div class="gz-compare-row">
+            <div>
+              <div class="ct-label">&gamma;z integral · M<sub>1</sub></div>
+              <div class="ct-value" style="color:#ffd54f;" id="cmp-int-label">—</div>
+            </div>
+            <div>
+              <div class="ct-value" style="color:#ffd54f;" id="cmp-int">—</div>
+              <div class="ct-diff" id="cmp-int-diff"></div>
+            </div>
+            <div>
+              <div class="ct-value" id="cmp-int-pct" style="color:#64748b;">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;font-size:10px;color:#475569;line-height:1.7;">
+          <b style="color:#94a3b8;">Nota NBR 6118 item 15.7.2:</b> A majoração por 0,95·&gamma;z é válida apenas para &gamma;z &le; 1,3.
+          O método de &gamma;z integral fornece resultado mais próximo do P-Delta iterativo.
+        </div>
+
+      </div>
+      <!-- ══ /GAMA-Z DETAILED COMPARISON ══════════════════════════════════ -->
+
+    <div class="footer">NBR 6118:2003 · Método P-&#916; Iterativo (Carga Lateral Fictícia)</div>
+  </div>
+  </div><!-- /tab-pd -->
+
+  <script>
+    /* ── State ──────────────────────────────────────────────────────────── */
+    let pavimentos = [{ id: 1 }];
+
+    /* ── Pavimentos ─────────────────────────────────────────────────────── */
+    function renderPavimentos() {
+      const body = document.getElementById('pav-body');
+      body.innerHTML = '';
+      pavimentos.forEach((p, i) => {
+        const row = document.createElement('div');
+        row.className = 'pav-row';
+        row.id = 'pav-row-' + p.id;
+        row.innerHTML = `
+          <span class="pav-label">Pav. ${i + 1}</span>
+          <input type="number" class="red-focus" placeholder="0.00"
+            id="pd-${p.id}" value="${p.Pd || ''}"
+            oninput="updateField(${p.id},'Pd',this.value)" />
+          <input type="number" class="red-focus" placeholder="0.00"
+            id="uhh-${p.id}" value="${p.uhh || ''}"
+            oninput="updateField(${p.id},'uhh',this.value)" />
+          <input type="number" class="red-focus" placeholder="0.00"
+            id="fh-${p.id}" value="${p.Fh || ''}"
+            oninput="updateField(${p.id},'Fh',this.value)" />
+          <input type="number" class="red-focus" placeholder="0.00"
+            id="alt-${p.id}" value="${p.altura || ''}"
+            oninput="updateField(${p.id},'altura',this.value)" />
+          <button class="btn-remove" onclick="removePavimento(${p.id})">&#x00D7;</button>
+        `;
+        body.appendChild(row);
+      });
+    }
+
+    function updateField(id, field, val) {
+      const p = pavimentos.find(x => x.id === id);
+      if (p) p[field] = val;
+      hideResult();
+    }
+
+    function addPavimento() {
+      const nextId = pavimentos.length > 0
+        ? Math.max(...pavimentos.map(p => p.id)) + 1 : 1;
+      pavimentos.push({ id: nextId });
+      renderPavimentos();
+      hideResult();
+    }
+
+    function removePavimento(id) {
+      if (pavimentos.length === 1) return;
+      pavimentos = pavimentos.filter(p => p.id !== id);
+      renderPavimentos();
+      hideResult();
+    }
+
+    /* ── Classify γz ────────────────────────────────────────────────────── */
+    function classifica(gz) {
+      if (gz <= 1.0)  return { label: 'Efeitos 2ª ordem inexistentes',       color: '#00e5a0', bg: '#001a12' };
+      if (gz <= 1.1)  return { label: 'Nós Fixos — γz ≤ 1,10',              color: '#4fc3f7', bg: '#001929' };
+      if (gz <= 1.3)  return { label: 'Nós Móveis — 1,10 < γz ≤ 1,30',     color: '#ffd54f', bg: '#1a1500' };
+      return           { label: '⚠ Instável — γz > 1,30',                   color: '#ff6b6b', bg: '#1a0000' };
+    }
+
+    /* ── Calculate γz ───────────────────────────────────────────────────── */
+    function calcGamaZ() {
+      let deltaM = 0, M1 = 0, valid = true;
+
+      for (const p of pavimentos) {
+        const Pd  = parseFloat(p.Pd);
+        const uhh = parseFloat(p.uhh);
+        const Fh  = parseFloat(p.Fh);
+        const h   = parseFloat(p.altura);
+        if (isNaN(Pd) || isNaN(uhh) || isNaN(Fh) || isNaN(h)) { valid = false; break; }
+        deltaM += Pd * uhh;
+        M1     += Fh * h;
+      }
+
+      const block = document.getElementById('result-block');
+
+      if (!valid || M1 === 0) {
+        block.style.display = 'none';
+        block.classList.remove('visible');
+        alert('Preencha todos os campos corretamente em todos os pavimentos.');
+        return;
+      }
+
+      const ratio = deltaM / M1;
+      if (ratio >= 1) {
+        block.style.display = 'none';
+        block.classList.remove('visible');
+        alert('Estrutura instável: ΔM ≥ M₁ (razão ≥ 1). Verifique os dados.');
+        return;
+      }
+
+      const gz  = 1 / (1 - ratio);
+      const cls = classifica(gz);
+
+      /* Apply styles */
+      block.style.border      = `1px solid ${cls.color}33`;
+      block.style.background  = cls.bg;
+
+      const dot = document.getElementById('r-dot');
+      dot.style.background  = cls.color;
+      dot.style.boxShadow   = `0 0 10px ${cls.color}`;
+
+      document.getElementById('r-tag').style.color  = cls.color;
+
+      const gzEl = document.getElementById('gz-value');
+      gzEl.textContent = gz.toFixed(4);
+      gzEl.style.color      = cls.color;
+      gzEl.style.textShadow = `0 0 40px ${cls.color}55`;
+
+      const lblEl = document.getElementById('gz-label');
+      lblEl.textContent  = cls.label;
+      lblEl.style.color  = cls.color;
+
+      document.getElementById('d-deltaM').textContent = deltaM.toFixed(4);
+      document.getElementById('d-M1').textContent     = M1.toFixed(4);
+      document.getElementById('d-ratio').textContent  = ratio.toFixed(6);
+
+      const ampNote = document.getElementById('amp-note');
+      if (gz > 1.0 && gz <= 1.3) {
+        const amp = (0.95 * gz).toFixed(4);
+        ampNote.style.display  = 'block';
+        ampNote.style.border   = `1px solid ${cls.color}33`;
+        ampNote.innerHTML =
+          `<b style="color:${cls.color}">Item 15.7.2 — Amplificação:</b>
+           Os esforços horizontais de 1ª ordem podem ser majorados por
+           <span>0,95 &times; ${gz.toFixed(4)} = ${amp}</span>
+           para obter os esforços finais (1ª + 2ª ordem).`;
+      } else {
+        ampNote.style.display = 'none';
+      }
+
+      /* Animate in */
+      block.style.display = 'block';
+      block.classList.remove('visible');
+      requestAnimationFrame(() => requestAnimationFrame(() => block.classList.add('visible')));
+    }
+
+    function hideResult() {
+      const block = document.getElementById('result-block');
+      block.classList.remove('visible');
+      block.style.display = 'none';
+    }
+
+    /* ── Calculate u_h,h ────────────────────────────────────────────────── */
+    function calcUhh() {
+      const fck  = parseFloat(document.getElementById('inp-fck').value);
+      const b    = parseFloat(document.getElementById('inp-b').value);
+      const hpil = parseFloat(document.getElementById('inp-hpil').value);
+      const Fd   = parseFloat(document.getElementById('inp-Fd').value);
+      const l    = parseFloat(document.getElementById('inp-l').value);
+
+      const errEl = document.getElementById('uhh-error');
+      const okEl  = document.getElementById('uhh-ok');
+      const wrap  = document.getElementById('uhh-result');
+
+      errEl.style.display = 'none';
+      okEl.style.display  = 'none';
+
+      if ([fck, b, hpil, Fd, l].some(isNaN) || fck <= 0 || b <= 0 || hpil <= 0 || l <= 0) {
+        errEl.textContent   = '⚠ Preencha todos os campos com valores positivos.';
+        errEl.style.display = 'block';
+        wrap.classList.remove('visible');
+        wrap.style.opacity = '0';
+        requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('visible')));
+        return;
+      }
+
+      const Eci   = 5600 * Math.sqrt(fck) * 1000;      // kN/m²
+      const Ic    = (b * Math.pow(hpil, 3)) / 12;      // m⁴
+      const EIsec = 0.7 * Eci * Ic;                    // kN·m²
+      const uhh   = (Fd * Math.pow(l, 3)) / (3 * EIsec); // m
+
+      document.getElementById('s-eci').textContent   = (Eci / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 0 });
+      document.getElementById('s-ic').textContent    = Ic.toFixed(6);
+      document.getElementById('s-eisec').textContent = EIsec.toFixed(2);
+
+      document.getElementById('s-uhh').innerHTML =
+        uhh.toFixed(6) + ' <span>m</span>';
+      document.getElementById('s-uhh-sub').textContent =
+        '= ' + (uhh * 100).toFixed(4) + ' cm  |  ' + (uhh * 1000).toFixed(4) + ' mm';
+
+      okEl.style.display  = 'block';
+      wrap.classList.remove('visible');
+      requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('visible')));
+    }
+
+    /* ── Init ───────────────────────────────────────────────────────────── */
+    renderPavimentos();
+
+    /* ══════════════════════════════════════════════════════════════════════
+       TAB SWITCHING  (acrescido)
+    ══════════════════════════════════════════════════════════════════════ */
+    function switchTab(tab) {
+      document.getElementById('tab-gz').classList.toggle('active', tab === 'gz');
+      document.getElementById('tab-pd').classList.toggle('active', tab === 'pd');
+      document.getElementById('tab-btn-gz').classList.toggle('active', tab === 'gz');
+      document.getElementById('tab-btn-pd').classList.toggle('active', tab === 'pd');
+      if (tab === 'gz') {
+        document.getElementById('tab-btn-gz').style.color = '';
+        document.getElementById('tab-btn-pd').style.color = '#7c5c30';
+      } else {
+        document.getElementById('tab-btn-pd').style.color = '';
+        document.getElementById('tab-btn-gz').style.color = '#475569';
+      }
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       P-DELTA CALCULATOR  (acrescido)
+    ══════════════════════════════════════════════════════════════════════ */
+    function pdClearResult() {
+      const rb = document.getElementById('pd-result-block');
+      rb.classList.remove('visible');
+      rb.style.display = 'none';
+      document.getElementById('pd-inter-wrap').style.display = 'none';
+      document.getElementById('gz-detail-block').style.display = 'none';
+    }
+
+    function calcPDelta() {
+      const fck = parseFloat(document.getElementById('pd-fck').value);
+      const b   = parseFloat(document.getElementById('pd-b').value);
+      const h   = parseFloat(document.getElementById('pd-h').value);
+      const P   = parseFloat(document.getElementById('pd-P').value);
+      const F   = parseFloat(document.getElementById('pd-F').value);
+      const l   = parseFloat(document.getElementById('pd-l').value);
+      const gf  = parseFloat(document.getElementById('pd-gf').value)  || 1.4;
+      const tol = parseFloat(document.getElementById('pd-tol').value) || 0.01;
+
+      const errBox = document.getElementById('pd-error-box');
+      errBox.style.display = 'none';
+
+      if ([fck, b, h, P, F, l].some(v => isNaN(v) || v <= 0)) {
+        errBox.textContent   = '⚠ Preencha todos os campos de entrada com valores positivos.';
+        errBox.style.display = 'block';
+        pdClearResult();
+        return;
+      }
+
+      /* ── Propriedades ─────────────────────────────────────────── */
+      const Eci   = 5600 * Math.sqrt(fck) * 1000;   // kN/m²
+      const Ic    = (b * Math.pow(h, 3)) / 12;       // m⁴
+      const EIsec = 0.7 * Eci * Ic;                  // kN·m²
+      const Pd    = gf * P;                           // kN  (carga vertical de cálculo)
+      const Fd    = gf * F;                           // kN  (força horizontal de cálculo)
+
+      /* ── Deslocamento inicial pela ação horizontal ─────────────── */
+      const Delta0 = (Fd * Math.pow(l, 3)) / (3 * EIsec);  // m
+
+      /* ── Momentos de 1ª ordem e 1ª estimativa de 2ª ordem ──────── */
+      const M1 = Fd * l;                             // kN·m
+      const M2 = M1 + Pd * Delta0;                  // kN·m
+
+      /* ── Preenche intermediários ──────────────────────────────── */
+      document.getElementById('pdi-eci').textContent   = (Eci / 1000).toFixed(0);
+      document.getElementById('pdi-ic').textContent    = Ic.toFixed(5);
+      document.getElementById('pdi-eisec').textContent = EIsec.toFixed(0);
+      document.getElementById('pdi-delta0').textContent = (Delta0 * 1000).toFixed(4);
+      document.getElementById('pdi-M1').textContent    = M1.toFixed(3);
+      document.getElementById('pdi-M2').textContent    = M2.toFixed(3);
+      document.getElementById('pdi-PdD').textContent   = (Pd * Delta0).toFixed(3);
+      document.getElementById('pd-inter-wrap').style.display = 'block';
+
+      /* ── Iterações P-Delta ──────────────────────────────────────── */
+      const iterBody = document.getElementById('iter-body');
+      iterBody.innerHTML = '';
+
+      let Mprev   = M2;
+      let Deltai  = Delta0;
+      let nIter   = 0;
+      const maxIter = 200;
+
+      while (nIter < maxIter) {
+        nIter++;
+        const Ffd    = Pd * Deltai / l;                          // força fictícia de cálculo (kN)
+        const DeltaNew = (Ffd * Math.pow(l, 3)) / (3 * EIsec);  // novo deslocamento (m)
+        const Mnew   = Mprev + Pd * DeltaNew;
+        const errPct = Math.abs(Mnew - Mprev) / Math.abs(Mprev) * 100;
+
+        const converged = errPct < tol;
+
+        const row = document.createElement('div');
+        row.className = 'iter-row' + (converged ? ' converged' : '');
+        row.innerHTML = `
+          <span class="i-num">${nIter}</span>
+          <span>${Ffd.toFixed(4)}</span>
+          <span>${(DeltaNew * 1000).toFixed(5)}</span>
+          <span>${Mnew.toFixed(4)}</span>
+          <span class="${converged ? 'i-ok' : ''}">${errPct.toFixed(4)}${converged ? ' ✓' : ''}</span>
+        `;
+        iterBody.appendChild(row);
+
+        Deltai = DeltaNew;
+        Mprev  = Mnew;
+
+        if (converged) break;
+      }
+
+      const Mfinal     = Mprev;
+      const acrescimo  = Mfinal - M1;
+      const acrescPct  = (acrescimo / M1) * 100;
+
+      /* ── Resultado final ──────────────────────────────────────── */
+      document.getElementById('pd-Mfinal').textContent      = Mfinal.toFixed(3);
+      document.getElementById('pd-Mfinal-sub').textContent  =
+        'Convergido em ' + nIter + ' iteração' + (nIter > 1 ? 'ões' : '');
+      document.getElementById('pd-niter').textContent       = nIter;
+      document.getElementById('pd-tol-sub').textContent     = 'tol = ' + tol + '%';
+      document.getElementById('pd-M1final').textContent     = M1.toFixed(3);
+      document.getElementById('pd-acrescimo').textContent   = acrescimo.toFixed(3);
+      document.getElementById('pd-acrescimo-pct').textContent =
+        '+ ' + acrescPct.toFixed(2) + '% em relação a M₁';
+
+      /* Comparação com γz — nota resumida (existente) */
+      const gzApprox   = 1 / (1 - (Pd * Delta0) / (Fd * l));
+      const MgzApprox  = 0.95 * gzApprox * M1;
+      document.getElementById('pd-compare-note').innerHTML =
+        '<b style="color:#ffb74d;">Comparação com γz (simplificado):</b><br>' +
+        'γz ≈ <b style="color:#e2e8f0;">' + gzApprox.toFixed(4) + '</b> &nbsp;|&nbsp; ' +
+        'M (0,95·γz·M₁) ≈ <b style="color:#e2e8f0;">' + MgzApprox.toFixed(3) + ' kN·m</b> &nbsp;|&nbsp; ' +
+        'M P-Delta = <b style="color:#ffb74d;">' + Mfinal.toFixed(3) + ' kN·m</b><br>' +
+        'Diferença entre os métodos: <b style="color:#e2e8f0;">' +
+        Math.abs(Mfinal - MgzApprox).toFixed(3) + ' kN·m (' +
+        (Math.abs(Mfinal - MgzApprox) / Mfinal * 100).toFixed(2) + '%)</b>';
+
+      /* ── GAMA-Z DETAILED COMPARISON (acrescido) ──────────────────────── */
+      const gz = gzApprox;
+
+      // a) Δ e γz
+      document.getElementById('gz-delta-val').textContent  = (Delta0 * 1000).toFixed(4);
+      document.getElementById('gz-ratio-val').textContent  = ((Pd * Delta0) / (Fd * l)).toFixed(6);
+      document.getElementById('gz-gz-val').textContent     = gz.toFixed(4);
+
+      // b) Majoração 0,95·γz
+      const Fmaj095   = F * (0.95 * gz);          // kN (característico)
+      const Fmajd095  = Fmaj095 * gf;              // kN (de cálculo)
+      const M095      = Fmajd095 * l;              // kN·m
+      document.getElementById('gz-Fmaj095-eq').textContent = Fmaj095.toFixed(3);
+      document.getElementById('gz-Fmajd095').textContent   = Fmajd095.toFixed(3);
+      document.getElementById('gz-M095').innerHTML =
+        M095.toFixed(3) + ' <span class="mc-unit">kN·m</span>';
+
+      // c) Majoração γz integral
+      const FmajInt   = F * gz;                    // kN (característico)
+      const FmajdInt  = FmajInt * gf;              // kN (de cálculo)
+      const Mint      = FmajdInt * l;              // kN·m
+      document.getElementById('gz-Fmajint-eq').textContent = FmajInt.toFixed(3);
+      document.getElementById('gz-Fmajdint').textContent   = FmajdInt.toFixed(3);
+      document.getElementById('gz-Mint').innerHTML =
+        Mint.toFixed(3) + ' <span class="mc-unit">kN·m</span>';
+
+      // d) Tabela comparativa
+      const diff095    = M095  - Mfinal;
+      const diffInt    = Mint  - Mfinal;
+      const pct095     = (diff095 / Mfinal) * 100;
+      const pctInt     = (diffInt / Mfinal) * 100;
+
+      document.getElementById('cmp-pd').textContent        = Mfinal.toFixed(3);
+      document.getElementById('cmp-pd2').textContent       = Mfinal.toFixed(3);
+      document.getElementById('cmp-095-label').textContent = gz <= 1.3 ? '✓ válido (γz ≤ 1,3)' : '⚠ inválido (γz > 1,3)';
+      document.getElementById('cmp-095').textContent       = M095.toFixed(3);
+      document.getElementById('cmp-095-diff').textContent  =
+        (diff095 >= 0 ? '+' : '') + diff095.toFixed(3) + ' kN·m';
+      document.getElementById('cmp-095-pct').textContent   =
+        (pct095 >= 0 ? '+' : '') + pct095.toFixed(2) + '%';
+      document.getElementById('cmp-int-label').textContent = gz.toFixed(4);
+      document.getElementById('cmp-int').textContent       = Mint.toFixed(3);
+      document.getElementById('cmp-int-diff').textContent  =
+        (diffInt >= 0 ? '+' : '') + diffInt.toFixed(3) + ' kN·m';
+      document.getElementById('cmp-int-pct').textContent   =
+        (pctInt >= 0 ? '+' : '') + pctInt.toFixed(2) + '%';
+
+      // show block
+      document.getElementById('gz-detail-block').style.display = 'block';
+      /* ── /GAMA-Z DETAILED COMPARISON ────────────────────────────────── */
+
+      /* Animate in */
+      const rb = document.getElementById('pd-result-block');
+      rb.style.display = 'block';
+      rb.classList.remove('visible');
+      requestAnimationFrame(() => requestAnimationFrame(() => rb.classList.add('visible')));
+    }
+  </script>
+
+</body>
+</html>
